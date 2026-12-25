@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stampa 3D — Supporti e Tolleranze</title>
+  <meta name="description" content="Guida interattiva alla stampa 3D: come staccare i supporti senza rompere il pezzo e quale distanza lasciare tra pezzi che si incastrano o scorrono.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="kicker">Guida interattiva · FDM domestico</p>
+      <h1>Supporti e tolleranze nella stampa 3D</h1>
+      <p class="lead">Come staccare i supporti senza rompere il pezzo e quale distanza lasciare tra parti che si incastrano o si muovono insieme.</p>
+      <nav class="nav" aria-label="Sezioni">
+        <a href="#supporti">Supporti</a>
+        <a href="#tolleranze">Tolleranze</a>
+        <a href="#prova">Tabella di prova</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="notice wrap" role="note">
+    <strong>Nota importante.</strong> I valori qui riportati sono la pratica comune dei produttori di stampanti e filamenti. Non sono una regola fissa: ogni stampante, filamento e piano di stampa si comporta in modo diverso. Provali sempre sulla tua stampante con la tabella di prova in fondo.
+  </div>
+
+  <div class="searchbar">
+    <div class="wrap searchbar-inner">
+      <label class="sr-only" for="search">Cerca una parola</label>
+      <input id="search" type="search" placeholder="Cerca: PETG, albero, distanza Z, scorrevole…" autocomplete="off">
+      <button id="search-clear" type="button" class="btn btn-ghost" hidden>Svuota</button>
+      <span id="search-count" class="search-count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- ===================== SUPPORTI ===================== -->
+    <section id="supporti" class="section">
+      <h2>Supporti</h2>
+      <p class="section-intro">Un supporto è materiale di appoggio che si stampa sotto le sporgenze e poi si toglie. La difficoltà è sempre la stessa: tenerlo attaccato abbastanza da reggere, ma staccarlo senza lasciare segni. Queste regole riassumono la pratica comune dei produttori di stampanti e filamenti.</p>
+
+      <div class="cards">
+        <details class="card" open>
+          <summary>Angolo oltre il quale serve il supporto</summary>
+          <div class="card-body">
+            <p>Si misura l'inclinazione della parete rispetto alla verticale. A 0° la parete è verticale e non serve nulla; a 90° è orizzontale.</p>
+            <ul>
+              <li><strong>Fino a 45°</strong> quasi tutti i filamenti si stampano senza supporti.</li>
+              <li><strong>Tra 45° e 50°</strong> è la zona di confine: conta il raffreddamento e la velocità.</li>
+              <li><strong>Oltre 50°</strong> il supporto serve, salvo i ponti (pareti tese tra due appoggi).</li>
+              <li><strong>Ponti</strong>: con PLA e buon raffreddamento si arrivano a fare ponti di 30–50 mm senza supporto.</li>
+              <li><strong>TPU</strong> è più morbido: conviene stare più prudenti, circa 40–45°.</li>
+            </ul>
+            <p class="tip">Consiglio pratico: ruota il pezzo sul piano di stampa per ridurre le sporgenze critiche prima di aggiungere supporti.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Tipi di supporto</summary>
+          <div class="card-body">
+            <ul>
+              <li><strong>Solo a letto (from build plate)</strong>: il supporto nasce dal piano. Si stacca meglio e non lascia segni sulle pareti. Da preferire quando possibile.</li>
+              <li><strong>Ovunque (everywhere)</strong>: il supporto nasce anche sopra il pezzo. Utile per forme complesse, ma lascia segni sulla superficie.</li>
+              <li><strong>Albero / organico (tree)</strong>: rami sottili che partono dal piano o dal pezzo e si diramano. Risparmia materiale, si stacca bene e lascia meno segni. Ideale per figure e forme ramificate.</li>
+              <li><strong>Interfaccia</strong>: gli ultimi strati tra supporto e pezzo, più fitti e con distanza Z dedicata. È la parte che decide la qualità della superficie.</li>
+              <li><strong>Materiale solubile o dedicato</strong>: su stampanti a doppio ugello (es. PVA per PLA, supporto dedicato per PETG) elimina il problema del distacco.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Distanza Z tra supporto e pezzo</summary>
+          <div class="card-body">
+            <p>La distanza Z è lo spazio verticale tra l'ultimo strato del supporto e il pezzo. È il parametro più importante per staccare senza rompere.</p>
+            <ul>
+              <li><strong>Troppo piccola (sotto 0,12 mm)</strong>: il supporto si salda al pezzo. Staccandolo si portano via pezzi di superficie.</li>
+              <li><strong>Tipica: 0,15–0,25 mm</strong>. ABS/ASA più vicino (0,15–0,20 mm), PLA 0,20 mm, PETG e TPU più lontani (0,25–0,30 mm) perché si attaccano con facilità.</li>
+              <li><strong>Troppo grande (oltre 0,35 mm)</strong>: il supporto appoggia male, le sporgenze cedono e la superficie diventa ruvida.</li>
+            </ul>
+            <p class="tip">Se usi un'interfaccia dedicata, imposta la distanza Z dell'interfaccia, non quella del supporto principale.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Densità del supporto</summary>
+          <div class="card-body">
+            <ul>
+              <li><strong>10–15%</strong>: valore tipico. Poco materiale, distacco facile, sufficiente per sporgenze comuni.</li>
+              <li><strong>15–25%</strong>: più stabilità per sporgenze grandi o pezzi pesanti; si stacca con più fatica.</li>
+              <li><strong>Oltre 25%</strong>: supporto duro e lungo da stampare. Utile solo per appoggi molto sollecitati o superfici che devono restare piatte.</li>
+              <li>Per il TPU conviene stare bassi (10–15%) perché il materiale è già morbido e difficile da rimuovere.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Motivo: linee, griglia, albero</summary>
+          <div class="card-body">
+            <ul>
+              <li><strong>Linee (lines)</strong>: il default più comune. Facile da staccare, si rompe a pezzi.</li>
+              <li><strong>Griglia (grid)</strong>: più rigida e stabile, ma più difficile da rimuovere. Buona per supporti alti.</li>
+              <li><strong>Zig-zag / triangoli</strong>: rigido, buon compromesso per superfici ampie.</li>
+              <li><strong>Albero (tree)</strong>: rami sottili, pochi punti di contatto. Ottimo per risparmiare materiale e ridurre i segni.</li>
+              <li><strong>Concentrici</strong>: segue il bordo del pezzo, comodo per forme circolari.</li>
+            </ul>
+            <p class="tip">Per figure e miniature il motivo ad albero con interfaccia a griglia è la scelta più diffusa.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Temperatura del supporto e del filamento</summary>
+          <div class="card-body">
+            <p>Un supporto troppo caldo si fonde con il pezzo. La pratica comune è stampare il supporto <strong>5–15 °C più freddo</strong> dell'ugello usato per il pezzo.</p>
+            <ul>
+              <li><strong>PLA</strong>: ugello 200–215 °C, piano 55–60 °C, supporto 5–10 °C più freddo.</li>
+              <li><strong>PETG</strong>: ugello 230–245 °C, piano 70–80 °C, supporto 5–10 °C più freddo. Si attacca facilmente: meglio distanza Z ampia o materiale dedicato.</li>
+              <li><strong>TPU</strong>: ugello 215–230 °C, piano 40–50 °C, velocità bassa e supporto 10 °C più freddo.</li>
+              <li><strong>ABS/ASA</strong>: ugello 240–260 °C, piano 90–100 °C, camera chiusa e senza correnti d'aria. Supporto 5–10 °C più freddo.</li>
+            </ul>
+            <p class="tip">Un piano più freddo del solito aiuta il distacco: lascia raffreddare il piano prima di togliere il pezzo.</p>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Come staccarli senza segni</summary>
+          <div class="card-body">
+            <ol>
+              <li><strong>Lascia raffreddare il piano</strong> (sotto 35–40 °C). Il pezzo si ritira e i supporti vengono via più facilmente.</li>
+              <li><strong>Usa la pinza a taglio</strong> o una tronchesina: taglia i supporti a pezzi partendo dalla base, non tirare il blocco intero.</li>
+              <li><strong>Torci e fai leva con delicatezza</strong> sulla base del supporto, non sulla superficie del pezzo.</li>
+              <li><strong>Scalda leggermente</strong> (phon o pistola termica a bassa temperatura) i supporti testardi su PLA/PETG, senza deformare il pezzo.</li>
+              <li><strong>Rifinisci con carta vetrata</strong>: 400 per sgrossare, 600–800 per lisciare.</li>
+              <li><strong>Prevenzione</strong>: distanza Z giusta, supporto 5–15 °C più freddo, interfaccia a griglia, supporti solo a letto quando puoi.</li>
+            </ol>
+            <p class="tip">Se hai paura di rompere il pezzo, taglia prima il supporto vicino al pezzo e poi rimuovi il resto.</p>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="subtitle">Valori tipici per filamento</h3>
+      <div class="table-scroll">
+        <table class="table" id="support-table">
+          <thead>
+            <tr>
+              <th>Filamento</th>
+              <th>Ugello</th>
+              <th>Piano</th>
+              <th>Supporto</th>
+              <th>Distanza Z</th>
+              <th>Densità</th>
+              <th>Angolo</th>
+            </tr>
+          </thead>
+          <tbody><!-- popolata da js/app.js --></tbody>
+        </table>
+      </div>
+
+      <div class="panel" id="slider-panel">
+        <h3>Regola i valori e vedi cosa cambia</h3>
+        <p class="panel-intro">Muovi gli slider per capire l'effetto di ogni parametro. I valori di partenza sono quelli tipici del filamento scelto.</p>
+
+        <div class="field">
+          <label for="sl-filament">Filamento</label>
+          <select id="sl-filament">
+            <option value="pla">PLA</option>
+            <option value="petg">PETG</option>
+            <option value="tpu">TPU</option>
+            <option value="abs">ABS / ASA</option>
+          </select>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-row">
+            <label for="sl-angle">Angolo di sporgenza: <output id="out-angle">50°</output></label>
+            <input id="sl-angle" type="range" min="0" max="85" step="1" value="50">
+            <p class="explain" id="ex-angle"></p>
+          </div>
+
+          <div class="slider-row">
+            <label for="sl-z">Distanza Z: <output id="out-z">0,20 mm</output></label>
+            <input id="sl-z" type="range" min="0" max="0.50" step="0.01" value="0.20">
+            <p class="explain" id="ex-z"></p>
+          </div>
+
+          <div class="slider-row">
+            <label for="sl-density">Densità del supporto: <output id="out-density">12%</output></label>
+            <input id="sl-density" type="range" min="5" max="50" step="1" value="12">
+            <p class="explain" id="ex-density"></p>
+          </div>
+
+          <div class="slider-row">
+            <label for="sl-temp">Temperatura supporto: <output id="out-temp">10 °C in meno</output></label>
+            <input id="sl-temp" type="range" min="0" max="15" step="1" value="10">
+            <p class="explain" id="ex-temp"></p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="btn-reset">Ripristina valori tipici</button>
+          <button type="button" class="btn btn-primary" id="btn-copy-support">Copia impostazioni</button>
+        </div>
+        <p class="copy-feedback" id="fb-support" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===================== TOLLERANZE ===================== -->
+    <section id="tolleranze" class="section">
+      <h2>Tolleranze</h2>
+      <p class="section-intro">La tolleranza è lo spazio vuoto che lasci tra due parti. Nei file 3D i pezzi si toccano; nella realtà l'ugello, il filamento e il ritiro del materiale cambiano le misure. Per questo si lascia un gioco. I valori sono espressi <strong>per lato</strong>: il gioco totale è il doppio.</p>
+
+      <h3 class="subtitle">Tabella dei giochi consigliati (mm per lato)</h3>
+      <div class="table-scroll">
+        <table class="table" id="tolerance-table">
+          <thead>
+            <tr>
+              <th>Filamento</th>
+              <th>Accoppiamento fisso</th>
+              <th>Scorrevole</th>
+              <th>Libero</th>
+            </tr>
+          </thead>
+          <tbody><!-- popolata da js/app.js --></tbody>
+        </table>
+      </div>
+      <p class="table-note">Fisso = le parti restano unite (es. un perno a pressione). Scorrevole = una parte si muove nell'altra (es. cerniera, guida). Libero = una parte entra e esce facilmente (es. coperchio, gioco voluto).</p>
+
+      <div class="panel" id="calc-panel">
+        <h3>Calcolatore delle tolleranze</h3>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="calc-filament">Filamento</label>
+            <select id="calc-filament">
+              <option value="pla">PLA</option>
+              <option value="petg">PETG</option>
+              <option value="tpu">TPU</option>
+              <option value="abs">ABS / ASA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-fit">Tipo di accoppiamento</label>
+            <select id="calc-fit">
+              <option value="fisso">Fisso (a pressione)</option>
+              <option value="scorrevole">Scorrevole</option>
+              <option value="libero">Libero</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="result-label">Distanza consigliata</p>
+          <p class="result-value"><span id="calc-value">0,15</span> <span class="unit">mm per lato</span></p>
+          <p class="result-range" id="calc-range"></p>
+          <p class="result-explain" id="calc-explain"></p>
+          <p class="result-total" id="calc-total"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-calc">Copia impostazioni</button>
+        </div>
+        <p class="copy-feedback" id="fb-calc" aria-live="polite"></p>
+      </div>
+
+      <div class="cards">
+        <details class="card">
+          <summary>Perché serve un gioco e da cosa dipende</summary>
+          <div class="card-body">
+            <ul>
+              <li><strong>Ugello</strong>: un ugello da 0,4 mm allarga leggermente i fori piccoli.</li>
+              <li><strong>Filamento</strong>: il PETG si attacca e si allarga, il TPU si comprime, l'ABS/ASA si ritira raffreddando.</li>
+              <li><strong>Misure</strong>: fori tondi piccoli escono spesso più stretti del nominale.</li>
+              <li><strong>Calibrazione</strong>: flusso e temperatura cambiano le misure di 0,05–0,1 mm.</li>
+              <li><strong>Pratica comune</strong>: PLA 0,15 mm per lo scorrevole, PETG 0,20 mm, TPU 0,25 mm, ABS/ASA 0,20 mm.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Cosa fare se il pezzo è troppo stretto o troppo largo</summary>
+          <div class="card-body">
+            <ul>
+              <li><strong>Troppo stretto</strong>: aumenta il gioco di 0,05 mm, controlla il flusso e riduci la temperatura di 5 °C.</li>
+              <li><strong>Troppo largo</strong>: riduci il gioco di 0,05 mm e verifica che il flusso non sia basso.</li>
+              <li><strong>Misure fuori tolleranza</strong>: calibra i passi degli assi X/Y/Z e il flusso del filamento.</li>
+              <li><strong>Fori piccoli</strong>: disegna il foro 0,05–0,1 mm più grande del valore calcolato.</li>
+              <li><strong>Accoppiamento fisso</strong>: aggiungi uno smusso di 0,5 mm sul bordo del perno per farlo entrare.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card">
+          <summary>Consigli per accoppiamenti che funzionano</summary>
+          <div class="card-body">
+            <ul>
+              <li>Usa sempre la tabella di prova per trovare il valore della tua stampante.</li>
+              <li>Fai i fori più grandi, non i perni: è più facile correggere.</li>
+              <li>Per le parti che scorrono, aggiungi un piccolo smusso di ingresso.</li>
+              <li>Per i pezzi stampati in verticale, ricorda che l'asse Z si muove di 0,05–0,1 mm in più.</li>
+              <li>Annota filamento, temperatura e gioco che hanno funzionato: la volta dopo parti da lì.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== TABELLA DI PROVA ===================== -->
+    <section id="prova" class="section">
+      <h2>Tabella di prova stampabile</h2>
+      <p class="section-intro">Stampa una volta sola questi pezzi e scopri il gioco giusto per la tua stampante. Sono sei coppie perno-foro con giochi da 0,1 a 0,6 mm per lato: il perno è sempre da 10 mm, il foro cresce di 0,2 mm totali per ogni passo.</p>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn-primary" id="btn-print">Stampa la tabella</button>
+        <button type="button" class="btn" id="btn-copy-prova">Copia impostazioni</button>
+      </div>
+      <p class="copy-feedback no-print" id="fb-prova" aria-live="polite"></p>
+
+      <div id="print-sheet" class="print-sheet">
+        <h3 class="print-title">Prova tolleranze — Stampa 3D</h3>
+        <p class="print-meta">Filamento: <span id="print-filament">—</span> · Data: <span id="print-date">—</span></p>
+        <p class="print-howto">Stampa i perni e i fori alla stessa temperatura del tuo lavoro. Prova a inserire ogni perno nel foro e segna il risultato: <strong>B</strong> = bloccato, <strong>S</strong> = scorrevole, <strong>L</strong> = libero. Il primo gioco con il risultato che ti serve è il tuo valore per quel filamento.</p>
+        <table class="table print-table">
+          <thead>
+            <tr>
+              <th>Gioco per lato</th>
+              <th>Foro ⌀ (mm)</th>
+              <th>Perno ⌀ (mm)</th>
+              <th>B (bloccato)</th>
+              <th>S (scorrevole)</th>
+              <th>L (libero)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0,1 mm</td><td>10,2</td><td>10,0</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+            <tr><td>0,2 mm</td><td>10,4</td><td>10,0</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+            <tr><td>0,3 mm</td><td>10,6</td><td>10,0</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+            <tr><td>0,4 mm</td><td>10,8</td><td>10,0</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+            <tr><td>0,5 mm</td><td>11,0</td><td>10,0</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+            <tr><td>0,6 mm</td><td>11,2</td><td>10,0</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>
+          </tbody>
+        </table>
+        <p class="print-note">I valori sono tipici della pratica comune dei produttori di stampanti e filamenti. Provali sempre sulla tua stampante. Suggerimento: stampa a 0,2 mm di altezza strato e con almeno 3 pareti.</p>
+      </div>
+    </section>
+
+    <p class="empty" id="empty" hidden>Nessun risultato. Prova con un'altra parola, per esempio “PETG”, “albero” o “distanza Z”.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Guida interattiva per l'uso domestico. Nessun account, nessuna chiave, tutto funziona nel browser.</p>
+      <p>Valori tipici basati sulla pratica comune dei produttori di stampanti e filamenti. Provali sempre sulla tua stampante.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
